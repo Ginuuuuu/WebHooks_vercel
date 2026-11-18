@@ -27,16 +27,16 @@ Message: ${email.text || "No message content"}
     });
 
   } catch (error) {
-    console.error(
-      "Webhook Error:",
-      error.response?.data || error.message
-    );
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to forward email"
-    });
-  }
+        console.error("Discord Error:", {
+            status: error.response?.status,
+            data: error.response?.data,
+            message: error.message
+        });
+        res.status(500).json({
+            success: false,
+            message: "Failed to forward email"
+        });
+    }
 });
 
 export default router;
