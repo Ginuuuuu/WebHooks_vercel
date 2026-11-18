@@ -4,29 +4,29 @@ import axios from "axios";
 const router = express.Router();
 
 router.post("/webhook/email", async (req, res) => {
-  try {
-    const email = req.body;
+    try {
+        const email = req.body;
 
-    console.log("Hostinger Payload:", email);
+        console.log("Hostinger Payload:", email);
 
-    const message = `
-New Email Received!
+        const message = `
+    New Email Received!
 
-From: ${email.from || "Unknown"}
-Subject: ${email.subject || "No Subject"}
-Message: ${email.text || "No message content"}
-`;
+    From: ${email.from || "Unknown"}
+    Subject: ${email.subject || "No Subject"}
+    Message: ${email.text || "No message content"}
+    `;
 
-    await axios.post(process.env.DISCORD_WEBHOOK_URL, {
-      content: message
-    });
+        await axios.post(process.env.DISCORD_WEBHOOK_URL, {
+        content: message
+        });
 
-    res.status(200).json({
-      success: true,
-      message: "Email forwarded to Discord"
-    });
+        res.status(200).json({
+        success: true,
+        message: "Email forwarded to Discord"
+        });
 
-  } catch (error) {
+    } catch (error) {
         console.error("Discord Error:", {
             status: error.response?.status,
             data: error.response?.data,
