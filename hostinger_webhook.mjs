@@ -46,14 +46,14 @@ router.post("/webhook/email", async (req, res) => {
 
         // 5. Format Discord notification
         const message = `
-📩 **New Email Received!**
+ **New Email Received!**
 
-📧 **From:** ${email.from || "Unknown"}
-📬 **To:** ${recipients}
-📌 **Subject:** ${email.subject || "No Subject"}
-📝 **Message:** ${body}
-📅 **Date:** ${email.date || payload.timestamp || "Unknown"}
-📎 **Attachments:** ${email.attachments?.length || 0}
+ **From:** ${email.from || "Unknown"}
+ **To:** ${recipients}
+ **Subject:** ${email.subject || "No Subject"}
+ **Message:** ${body}
+ **Date:** ${email.date || payload.timestamp || "Unknown"}
+ **Attachments:** ${email.attachments?.length || 0}
         `;
 
         // 6. Forward email notification to Discord
